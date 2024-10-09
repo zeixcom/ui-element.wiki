@@ -1,3 +1,7 @@
+## Motivation
+
+All Web Components that should be able to receive initial values for client-side state from the server or updated values from outside `UIElement` applications need to observe attributes. This is therefore a very common scenario. It serves the goal of consistency across components, if this is handled by the library. Reuse of components and parser functions is easier, if we can rely on the same behavior in all `UIElement` components. We also save on component size, if developers don't have to implement the same or very similar behavior in every component.
+
 ## Current Implementation
 
 Web Components can have observed attributes, that trigger the `attributeChangedCallback`:
@@ -19,6 +23,26 @@ The `UIElement` base class will assign them to signals in the component with the
 ```js
 this.get('value') // will return the current value of the `value` signal as an integer `number` or `undefined` if not a number
 ```
+
+## Comparison to Native Alternative
+
+To achieve the same, developers would have to write the following code:
+
+```js
+static observedAttributes = ['value']
+
+attributeChangedCallback(name, oldValue, newValue) {
+    if (oldValue === newValue) return
+
+    // Hardcoded asInteger parser for 'value' observed attribute
+    const asInteger = value => value.map(v => parseInt(v, 10)).filter(Number.isFinite)
+    this.set(name, asInteger([newValue])[0])
+}
+```
+
+This is tedious. It gets trickier and error prone if switching cases for different attributes is required.
+
+**Conclusion**: The implementation in `UIElement` let's us do the same in a declarative manner, with pattern matching to predefined or custom parser functions.
 
 ## API Design Considerations
 
