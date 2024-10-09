@@ -6,7 +6,7 @@ Web Components can have observed attributes, that trigger the `attributeChangedC
 static observedAttributes = ['value']
 ```
 
-UIElement parses these attributes according to a declarative static Property called `attributeMap`:
+UIElement parses these attributes according to a declarative static property called `attributeMap`:
 
 ```js
 static attributeMap = {
