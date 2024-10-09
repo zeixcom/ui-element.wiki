@@ -112,7 +112,7 @@ Possible alternative:
 **Decision**:
 
 * `Maybe<string>`, array of 0 or 1 current values - since 0.8.0
-* `typeof UIElement`, `this` context of component – since 0.7.3
+* `UIElement`, `this` context of component – since 0.7.3
 * `string|undefined`, previous value
 
 Reason: array for current value allows to `.map()` over and `.filter()` out invalid values, without checking whether the value is `undefined`
