@@ -33,6 +33,7 @@ this.get('value') // will return the current value of the `value` signal as an i
 ### Name of Property
 
 **Decision**: `attributeMap` - since v0.6.0
+
 Reason: shorter than `attributeMapping`
 
 Possible alternatives:
@@ -45,6 +46,7 @@ Possible alternatives:
 ### Static or Not?
 
 **Decision**: static - since v0.7.3
+
 Reason: align it with `static observedAttributes`; in most cases there is no need for per-instance differentiation
 
 Possible alternative:
@@ -53,7 +55,8 @@ Possible alternative:
 
 ### Object or Map?
 
-**Decision**: object - since v0.1.0 
+**Decision**: object - since v0.1.0
+
 Reason: easier to write
 
 Possible alternative:
@@ -69,22 +72,37 @@ No alternatives.
 ### Value Format
 
 **Decision**: pure function - since v0.7.3
-Reason: aligns with strive for more functional programming approach; array notation was confusing
+
+Reasons:
+
+* aligns with strive for more functional programming approach
+* array notation was confusing
+* fixed string function keys were limiting
 
 Possible alternative:
 
-* pure function or array of signal key + pure function - before v0.7.3
+* string function key or array of signal key + string function key - before v0.7.3
 
-## Parser Function Input Arguments
+### Parser Function Input Arguments
 
 **Decision**:
 
-* `Maybe<string>` - since 0.8.0; array of 0 or 1 current values
-* `typeof UIElement` - `this` context of component
-* `string|undefined` - previous value
+* `Maybe<string>`, array of 0 or 1 current values - since 0.8.0
+* `typeof UIElement`, `this` context of component – since 0.7.3
+* `string|undefined`, previous value
 
 Reason: array for current value allows to `.map()` over and `.filter()` out invalid values, without checking whether the value is `undefined`
 
 Possible alternative:
 
   * `string|undefined` for first argument - before v0.8.0
+
+### Parser Function Return Value
+
+**Decision**: `Maybe<unknown>`, array of 0 or 1 current values - since 0.8.0
+
+Reason: consistent with input of first argument
+
+Possible alternative:
+
+  * `unknown|undefined` - before v0.8.0
