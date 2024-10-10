@@ -5,6 +5,7 @@ This wiki is where the evolving software architecture of UIElement is documented
 ## Architecture
 
 * [Custom Elements](wiki/Custom-Elements) for style scoping
+* [CSS Custom Properties](wiki/CSS-Custom-Properties) for style customization
 * [Web Components](wiki/Web-Components) as imperative shell
 
 ## API Design Considerations
