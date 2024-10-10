@@ -36,7 +36,7 @@ component.signal('value')
 
 ## Comparison to Native Alternative
 
-Without a common implementation in the `UIElement` base class application developers would likely implement on of the following options:
+Without a common implementation in the `UIElement` base class application developers would likely implement one of the following options:
 
 * A pair of getter/setter for each signal, effectively making them reactive properties
 * Custom methods to get and set each signal, leading to many additional methods with no clear naming schema across components
@@ -52,3 +52,10 @@ Besides that, the namespace of properties and methods on `HTMLElement` is alread
 **Conclusion**: The Map-like interface for signals on `UIElement` components creates a common denominator component authors and users can rely on.
 
 ## API Design Considerations
+
+* Developers should not have to implement a custom public interface for signals
+* The API should feel familiar to use in the JavaScript context
+* Developers should not have to worry about collisions with other keys in the same namespace or reserved words
+* The API to access signals should be different to normal property accessors in JavaScript as signals behave differently
+* The API should not block type inference in TypeScript
+
