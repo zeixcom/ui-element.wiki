@@ -1,6 +1,11 @@
-# UIElement Wiki
+## Purpose
 
-This wiki is where the evolving software architecture of UIElement is documented. 
+This wiki is where the evolving software architecture of UIElement is documented.
+
+## Architecture
+
+* [Custom Elements](wiki/Custom-Elements) for style scoping
+* [Web Components](wiki/Web-Components) as imperative shell
 
 ## API Design Considerations
 
